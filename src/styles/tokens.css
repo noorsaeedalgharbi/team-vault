@@ -1,0 +1,70 @@
+:root {
+  /* TeamVault Brand Identity Palette (Extracted from Logo + WCAG 2.2 AA Contrast Verified) */
+  --tv-bg-canvas: #f4f8fd;
+  --tv-bg-surface: #ffffff;
+  --tv-bg-subtle: #eff6ff;
+  --tv-bg-muted: #eef3f9;
+
+  /* Primary Brand: Cobalt & Deep Navy from TeamVault Cloud Emblem */
+  --tv-brand-primary: #0369a1;
+  --tv-brand-primary-hover: #075985;
+  --tv-brand-primary-active: #0b2545;
+  --tv-brand-sky: #0284c7;
+  --tv-brand-navy: #0b2545;
+
+  /* Secondary Brand: Indigo-Violet from Logo Middle Folder + Soft Ice Blue */
+  --tv-brand-accent: #5b21b6;
+  --tv-brand-soft: #e0f2fe;
+  --tv-brand-soft-text: #075985;
+
+  /* Typography Ink Hierarchy */
+  --tv-text-primary: #0b2545;
+  --tv-text-secondary: #475569;
+  --tv-text-muted: #64748b;
+  --tv-text-on-brand: #ffffff;
+
+  /* Borders */
+  --tv-border-default: #dce7f5;
+  --tv-border-brand: #bae6fd;
+
+  /* Semantic Status Colors */
+  --tv-success-bg: #ecfdf5;
+  --tv-success-text: #047857;
+  --tv-success-border: #a7f3d0;
+
+  --tv-danger-bg: #fef2f2;
+  --tv-danger-text: #b91c1c;
+  --tv-danger-border: #fecaca;
+
+  --tv-warning-bg: #fffbeb;
+  --tv-warning-text: #b45309;
+  --tv-warning-border: #fde68a;
+
+  /* Self-Hosted Bilingual Typography */
+  --tv-font-display: 'Alexandria', 'Readex Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --tv-font-body: 'Readex Pro', 'Alexandria', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Radii & Elevation */
+  --tv-radius-sm: 0.5rem;
+  --tv-radius-md: 0.75rem;
+  --tv-radius-lg: 1rem;
+  --tv-radius-xl: 1.25rem;
+
+  --tv-shadow-sm: 0 1px 3px 0 rgb(11 37 69 / 0.05);
+  --tv-shadow-md: 0 6px 20px -4px rgb(2 132 199 / 0.1), 0 2px 6px -2px rgb(11 37 69 / 0.05);
+  --tv-shadow-lg: 0 18px 40px -10px rgb(2 132 199 / 0.18), 0 4px 14px -4px rgb(11 37 69 / 0.08);
+
+  /* Focus Ring */
+  --tv-focus-ring: 0 0 0 3px rgb(2 132 199 / 0.35);
+
+  /* Motion */
+  --tv-transition-fast: 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --tv-transition-normal: 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --tv-transition-fast: 0ms;
+    --tv-transition-normal: 0ms;
+  }
+}
