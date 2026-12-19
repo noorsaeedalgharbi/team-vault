@@ -7,7 +7,7 @@ import { AppServiceError } from '../domain/types';
 import {
   LocalSandboxVaultService,
   SANDBOX_TRIAL_ACCOUNTS,
-} from '../services/sandbox/localSandboxVaultService';
+} from './mocks/localSandboxVaultService';
 
 function createValidPdf(name = 'team-presentation.pdf') {
   const bytes = new TextEncoder().encode('%PDF-1.4\n1 0 obj\n<<>>\nendobj\ntrailer\n<<>>\n%%EOF');

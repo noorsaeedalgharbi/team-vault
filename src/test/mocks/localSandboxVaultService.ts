@@ -9,7 +9,7 @@ import {
   type VaultFile,
 } from '../../domain/types';
 import { sanitizeFileName } from '../../domain/validation';
-import type { IVaultService } from '../vaultService';
+import type { IVaultService } from '../../services/vaultService';
 
 interface SandboxAccount extends UserProfile {
   password: string;

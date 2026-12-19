@@ -5,14 +5,13 @@ import { AppServiceError } from '../domain/types';
 import { isValidEmail } from '../domain/validation';
 import { useAuth } from '../context/useAuth';
 import { useI18n } from '../i18n/useI18n';
-import { SANDBOX_TRIAL_ACCOUNTS } from '../services/sandbox/localSandboxVaultService';
 import { Alert } from '../components/ui/Alert';
 import { Button } from '../components/ui/Button';
 import { LanguageSwitcher } from '../components/ui/LanguageSwitcher';
 import { BrandWordmark, Logo } from '../components/ui/Logo';
 
 export function LoginPage() {
-  const { signIn, service } = useAuth();
+  const { signIn } = useAuth();
   const { locale, t } = useI18n();
   const navigate = useNavigate();
   const location = useLocation();
@@ -76,12 +75,6 @@ export function LoginPage() {
       </div>
 
       <main className="mx-auto my-8 w-full max-w-md">
-        {service.mode === 'sandbox' && (
-          <Alert variant="warning" title={t.app.sandboxBannerTitle} className="mb-4">
-            <p className="text-xs">{t.app.sandboxBannerBody}</p>
-          </Alert>
-        )}
-
         <div className="rounded-[var(--tv-radius-xl)] border border-[var(--tv-border-default)] bg-white p-6 sm:p-8 shadow-[var(--tv-shadow-md)]">
           <div className="mb-6 text-center">
             <div className="mx-auto mb-2.5 flex justify-center">
@@ -190,38 +183,6 @@ export function LoginPage() {
               {submitting ? t.login.submitting : t.login.submit}
             </Button>
           </form>
-
-          {service.mode === 'sandbox' && (
-            <div className="mt-6 rounded-[var(--tv-radius-md)] border border-[var(--tv-border-brand)] bg-[var(--tv-bg-subtle)] p-3.5">
-              <p className="text-xs font-bold text-[var(--tv-brand-soft-text)]">
-                {t.login.sandboxQuickFillTitle}
-              </p>
-              <p className="mt-0.5 text-xs text-[var(--tv-text-secondary)]">
-                {t.login.sandboxQuickFillHint}
-              </p>
-              <div className="mt-2.5 grid grid-cols-2 gap-2">
-                {SANDBOX_TRIAL_ACCOUNTS.map((acc) => (
-                  <button
-                    key={acc.id}
-                    type="button"
-                    onClick={() => {
-                      setEmail(acc.email);
-                      setPassword(acc.password);
-                      setErrorMsg(null);
-                    }}
-                    className="min-h-[40px] rounded-[var(--tv-radius-sm)] border border-[var(--tv-border-brand)] bg-white px-2.5 py-1.5 text-start text-xs font-semibold text-[var(--tv-text-primary)] hover:bg-[var(--tv-brand-soft)] cursor-pointer"
-                  >
-                    <span className="block font-bold text-[var(--tv-brand-primary)]">
-                      {acc.fullName}
-                    </span>
-                    <span className="block truncate text-[11px] text-[var(--tv-text-muted)]" dir="ltr">
-                      {acc.email}
-                    </span>
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
         </div>
       </main>
 

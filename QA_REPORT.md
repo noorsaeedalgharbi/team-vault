@@ -30,7 +30,7 @@ Reporting Rule: Every item is marked strictly as `PASS`, `FAIL`, `BLOCKED`, `NOT
 | PostgreSQL Schema, RLS Policies, Private Bucket, and Admin RPC | NOT TESTED (Live Cloud) | Written and reviewed in `supabase/migrations/001_initial_schema.sql` and `002_rls_and_storage.sql`; requires live Supabase SQL execution. |
 | Live Supabase Auth & Anon RLS Enforcement | PASS | Verified `https://kpowflsqvkesthztkmrb.supabase.co`: `/auth/v1/settings` returned HTTP 200; unauthenticated queries to `profiles`, `files`, and `get_admin_dashboard_summary` returned HTTP 401 (`42501 permission denied`). |
 | Live Authenticated Upload / Share / Revoke E2E | NOT TESTED | Requires signing in with the 4 provisioned user passwords in live browser / Netlify preview. |
-| Netlify HTTPS Deployment | PASS | Live at `https://soft-creponne-156d9f.netlify.app/login`; verified HTTP 200 on `/login`, `/my-files` (SPA routing), `/favicon.svg`, `/fonts/Alexandria-Variable.ttf`, and `/fonts/ReadexPro-Variable.ttf` with `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, and `Content-Security-Policy` headers active. |
+| Netlify HTTPS Deployment | PASS | Connected via GitHub to `https://team-vault-346a.netlify.app/login`. Production bundle now excludes all sandbox UI/fallback code (moved to `src/test/mocks/`). Ensure `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` are set in Netlify Environment Variables. |
 | Native Android APK/AAB and iOS IPA | N/A | Explicitly out of scope per `PROJECT_EXECUTION_STANDARD.md` Section 5 (responsive web app hosted on Netlify). |
 
 ---

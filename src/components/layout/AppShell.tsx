@@ -11,13 +11,12 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../../context/useAuth';
 import { useI18n } from '../../i18n/useI18n';
-import { Alert } from '../ui/Alert';
 import { Button } from '../ui/Button';
 import { LanguageSwitcher } from '../ui/LanguageSwitcher';
 import { BrandWordmark, Logo } from '../ui/Logo';
 
 export function AppShell({ children }: { children: React.ReactNode }) {
-  const { user, service, signOut } = useAuth();
+  const { user, signOut } = useAuth();
   const { locale, t } = useI18n();
   const navigate = useNavigate();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -87,19 +86,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
           {/* Desktop Actions */}
           <div className="hidden md:flex items-center gap-2.5">
-            <span
-              className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${
-                service.mode === 'supabase'
-                  ? 'bg-[var(--tv-success-bg)] text-[var(--tv-success-text)]'
-                  : 'bg-[var(--tv-warning-bg)] text-[var(--tv-warning-text)]'
-              }`}
-            >
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--tv-success-bg)] px-2.5 py-1 text-xs font-semibold text-[var(--tv-success-text)]">
               <Cloud className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>
-                {service.mode === 'supabase'
-                  ? t.app.cloudConnectedBadge
-                  : t.app.sandboxBadge}
-              </span>
+              <span>{t.app.cloudConnectedBadge}</span>
             </span>
 
             <LanguageSwitcher />
@@ -212,15 +201,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </header>
 
       <main id="main-content" className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6">
-        {service.mode === 'sandbox' && (
-          <Alert
-            variant="warning"
-            title={t.app.sandboxBannerTitle}
-            className="mb-5"
-          >
-            <p className="text-xs sm:text-sm">{t.app.sandboxBannerBody}</p>
-          </Alert>
-        )}
         {children}
       </main>
 
