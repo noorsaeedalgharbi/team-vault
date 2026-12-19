@@ -9,7 +9,7 @@ import {
   type UserRole,
   type VaultFile,
 } from '../domain/types';
-import { sanitizeFileName } from '../domain/validation';
+import { getFileExtension, sanitizeFileName } from '../domain/validation';
 import { getSupabaseClient } from './supabaseClient';
 import type { IVaultService } from './vaultService';
 
@@ -28,7 +28,7 @@ interface FileRow {
   owner_id: string;
   file_name: string;
   size_bytes: number;
-  mime_type: 'application/pdf';
+  mime_type: string;
   storage_path: string;
   created_at: string;
 }
@@ -83,7 +83,7 @@ function mapFileRow(row: FileRow): VaultFile {
     ownerId: row.owner_id,
     fileName: row.file_name,
     sizeBytes: Number(row.size_bytes),
-    mimeType: 'application/pdf',
+    mimeType: row.mime_type || 'application/octet-stream',
     storagePath: row.storage_path,
     createdAt: row.created_at,
   };
@@ -177,7 +177,9 @@ export class SupabaseVaultService implements IVaultService {
     }
 
     const fileId = crypto.randomUUID();
-    const storagePath = `${user.id}/${fileId}.pdf`;
+    const ext = getFileExtension(file.name) || '.pdf';
+    const contentType = file.type || 'application/octet-stream';
+    const storagePath = `${user.id}/${fileId}${ext}`;
     const cleanName = sanitizeFileName(file.name);
 
     onProgress(15);
@@ -185,7 +187,7 @@ export class SupabaseVaultService implements IVaultService {
     const { error: uploadError } = await supabase.storage
       .from(BUCKET_NAME)
       .upload(storagePath, file, {
-        contentType: 'application/pdf',
+        contentType,
         upsert: false,
       });
 
@@ -202,7 +204,7 @@ export class SupabaseVaultService implements IVaultService {
         owner_id: user.id,
         file_name: cleanName,
         size_bytes: file.size,
-        mime_type: 'application/pdf',
+        mime_type: contentType,
         storage_path: storagePath,
       })
       .select('id, owner_id, file_name, size_bytes, mime_type, storage_path, created_at')

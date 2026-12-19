@@ -41,6 +41,19 @@ describe('Domain Validation', () => {
     expect(res.errorKey).toBe('pdfOnlyMime');
   });
 
+  it('accepts valid image and document files', async () => {
+    const img = new File([new Uint8Array([137, 80, 78, 71])], 'photo.png', { type: 'image/png' });
+    const resImg = await validatePdfFile(img);
+    expect(resImg.valid).toBe(true);
+    expect(resImg.resolvedMimeType).toBe('image/png');
+
+    const docx = new File(['PK\x03\x04'], 'report.docx', {
+      type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+    });
+    const resDocx = await validatePdfFile(docx);
+    expect(resDocx.valid).toBe(true);
+  });
+
   it('rejects renamed non-PDF files without %PDF- magic bytes', async () => {
     const file = makePdfFile('renamed.pdf', 'MZ\x90\x00not-a-pdf', 'application/pdf');
     const res = await validatePdfFile(file);

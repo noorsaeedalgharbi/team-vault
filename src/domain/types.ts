@@ -12,7 +12,7 @@ export interface VaultFile {
   ownerId: string;
   fileName: string;
   sizeBytes: number;
-  mimeType: 'application/pdf';
+  mimeType: string;
   storagePath: string;
   createdAt: string;
 }

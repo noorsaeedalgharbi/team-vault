@@ -1,16 +1,67 @@
 export const DEFAULT_MAX_PDF_BYTES = 10 * 1024 * 1024; // 10 MB
 
-export type PdfValidationErrorKey =
+export const ALLOWED_UPLOAD_EXTENSIONS = [
+  '.pdf',
+  '.png',
+  '.jpg',
+  '.jpeg',
+  '.webp',
+  '.gif',
+  '.doc',
+  '.docx',
+  '.ppt',
+  '.pptx',
+  '.xls',
+  '.xlsx',
+  '.txt',
+  '.csv',
+  '.zip',
+] as const;
+
+export const ALLOWED_UPLOAD_ACCEPT = ALLOWED_UPLOAD_EXTENSIONS.join(',');
+
+const EXTENSION_MIME_MAP: Record<string, string> = {
+  '.pdf': 'application/pdf',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.gif': 'image/gif',
+  '.doc': 'application/msword',
+  '.docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  '.ppt': 'application/vnd.ms-powerpoint',
+  '.pptx': 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+  '.xls': 'application/vnd.ms-excel',
+  '.xlsx': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  '.txt': 'text/plain',
+  '.csv': 'text/csv',
+  '.zip': 'application/zip',
+};
+
+export const ALLOWED_UPLOAD_MIME_TYPES = new Set<string>([
+  ...Object.values(EXTENSION_MIME_MAP),
+  'application/x-zip-compressed',
+]);
+
+export type FileValidationErrorKey =
   | 'pdfOnlyExtension'
   | 'pdfOnlyMime'
   | 'pdfInvalidSignature'
   | 'pdfTooLarge'
   | 'pdfEmpty';
 
-export interface PdfValidationResult {
+export interface FileValidationResult {
   valid: boolean;
-  errorKey?: PdfValidationErrorKey;
+  errorKey?: FileValidationErrorKey;
   sanitizedFileName: string;
+  extension: string;
+  resolvedMimeType: string;
+}
+
+export function getFileExtension(fileName: string): string {
+  const lower = fileName.toLowerCase().trim();
+  const idx = lower.lastIndexOf('.');
+  return idx >= 0 ? lower.slice(idx) : '';
 }
 
 export function sanitizeFileName(rawName: string): string {
@@ -51,34 +102,54 @@ async function readHeaderBytes(file: File, length: number): Promise<Uint8Array> 
   return new Uint8Array(buffer);
 }
 
-export async function validatePdfFile(
+export async function validateUploadFile(
   file: File,
   maxBytes: number = DEFAULT_MAX_PDF_BYTES
-): Promise<PdfValidationResult> {
+): Promise<FileValidationResult> {
   const sanitizedFileName = sanitizeFileName(file.name);
+  const extension = getFileExtension(file.name);
+  const mappedMime = EXTENSION_MIME_MAP[extension] ?? '';
+  const resolvedMimeType = file.type || mappedMime || 'application/octet-stream';
 
   if (file.size <= 0) {
-    return { valid: false, errorKey: 'pdfEmpty', sanitizedFileName };
+    return { valid: false, errorKey: 'pdfEmpty', sanitizedFileName, extension, resolvedMimeType };
   }
 
   if (file.size > maxBytes) {
-    return { valid: false, errorKey: 'pdfTooLarge', sanitizedFileName };
+    return { valid: false, errorKey: 'pdfTooLarge', sanitizedFileName, extension, resolvedMimeType };
   }
 
-  if (!file.name.toLowerCase().endsWith('.pdf')) {
-    return { valid: false, errorKey: 'pdfOnlyExtension', sanitizedFileName };
+  if (!mappedMime) {
+    return {
+      valid: false,
+      errorKey: 'pdfOnlyExtension',
+      sanitizedFileName,
+      extension,
+      resolvedMimeType,
+    };
   }
 
-  if (file.type && file.type !== 'application/pdf') {
-    return { valid: false, errorKey: 'pdfOnlyMime', sanitizedFileName };
+  const isZipAlias = extension === '.zip' && file.type === 'application/x-zip-compressed';
+  if (file.type && file.type !== mappedMime && !isZipAlias) {
+    return { valid: false, errorKey: 'pdfOnlyMime', sanitizedFileName, extension, resolvedMimeType };
   }
 
-  // Verify PDF magic header (%PDF-)
-  const bytes = await readHeaderBytes(file, 5);
-  const header = String.fromCharCode(...bytes);
-  if (header !== '%PDF-') {
-    return { valid: false, errorKey: 'pdfInvalidSignature', sanitizedFileName };
+  // Strict magic-header verification for PDFs
+  if (extension === '.pdf') {
+    const bytes = await readHeaderBytes(file, 5);
+    const header = String.fromCharCode(...bytes);
+    if (header !== '%PDF-') {
+      return {
+        valid: false,
+        errorKey: 'pdfInvalidSignature',
+        sanitizedFileName,
+        extension,
+        resolvedMimeType,
+      };
+    }
   }
 
-  return { valid: true, sanitizedFileName };
+  return { valid: true, sanitizedFileName, extension, resolvedMimeType: mappedMime };
 }
+
+export const validatePdfFile = validateUploadFile;

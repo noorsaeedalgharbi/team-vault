@@ -10,7 +10,11 @@ import {
   UploadCloud,
 } from 'lucide-react';
 import type { VaultFile } from '../domain/types';
-import { DEFAULT_MAX_PDF_BYTES, validatePdfFile } from '../domain/validation';
+import {
+  ALLOWED_UPLOAD_ACCEPT,
+  DEFAULT_MAX_PDF_BYTES,
+  validateUploadFile,
+} from '../domain/validation';
 import { useAuth } from '../context/useAuth';
 import { useI18n } from '../i18n/useI18n';
 import { AppShell } from '../components/layout/AppShell';
@@ -67,7 +71,7 @@ export function MyFilesPage() {
 
     const maxMb = Number(import.meta.env.VITE_MAX_PDF_SIZE_MB ?? 10) || 10;
     const maxBytes = maxMb * 1024 * 1024 || DEFAULT_MAX_PDF_BYTES;
-    const check = await validatePdfFile(selected, maxBytes);
+    const check = await validateUploadFile(selected, maxBytes);
 
     if (!check.valid && check.errorKey) {
       setUploadError(t.validation[check.errorKey]);
@@ -82,8 +86,9 @@ export function MyFilesPage() {
       });
       setFiles((prev) => [created, ...prev]);
       setUploadSuccess(t.myFiles.uploadSuccess);
-    } catch {
-      setUploadError(t.validation.networkRetryHint);
+    } catch (err) {
+      const detail = err instanceof Error && err.message ? ` (${err.message})` : '';
+      setUploadError(`${t.validation.networkRetryHint}${detail}`);
     } finally {
       setUploading(false);
     }
@@ -151,7 +156,7 @@ export function MyFilesPage() {
             <input
               ref={fileInputRef}
               type="file"
-              accept=".pdf,application/pdf"
+              accept={ALLOWED_UPLOAD_ACCEPT}
               onChange={handleFileSelected}
               className="sr-only"
               aria-label={t.myFiles.uploadButton}
