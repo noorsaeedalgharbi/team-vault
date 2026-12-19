@@ -39,6 +39,7 @@ export const en: TranslationDictionary = {
     sandboxQuickFillTitle: 'Quick Trial Accounts (Local Sandbox Mode Only)',
     sandboxQuickFillHint: 'Select an account to prefill credentials and test the workflow:',
     invalidCredentials: 'Invalid email or password. Please verify your details and try again.',
+    emailNotConfirmed: 'This account email is not confirmed yet. In Supabase Dashboard, open Authentication -> Users and confirm the user.',
     emailRequired: 'Please enter your email address.',
     emailInvalid: 'Please enter a valid email address.',
     passwordRequired: 'Please enter your password.',

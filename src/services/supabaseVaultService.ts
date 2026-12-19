@@ -49,6 +49,9 @@ function mapSupabaseError(err: unknown): AppServiceError {
   if (message.includes('Invalid login credentials')) {
     return new AppServiceError('INVALID_CREDENTIALS', message);
   }
+  if (message.toLowerCase().includes('email not confirmed')) {
+    return new AppServiceError('EMAIL_NOT_CONFIRMED', message);
+  }
   if (message.includes('USER_NOT_FOUND') || code === 'P0002') {
     return new AppServiceError('USER_NOT_FOUND', message);
   }

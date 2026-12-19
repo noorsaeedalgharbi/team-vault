@@ -56,6 +56,10 @@ export function LoginPage() {
     } catch (err) {
       if (err instanceof AppServiceError && err.code === 'INVALID_CREDENTIALS') {
         setErrorMsg(t.login.invalidCredentials);
+      } else if (err instanceof AppServiceError && err.code === 'EMAIL_NOT_CONFIRMED') {
+        setErrorMsg(t.login.emailNotConfirmed);
+      } else if (err instanceof AppServiceError && err.message && err.message !== err.code) {
+        setErrorMsg(`${t.login.genericError} (${err.message})`);
       } else {
         setErrorMsg(t.login.genericError);
       }

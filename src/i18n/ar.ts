@@ -39,6 +39,7 @@ export const ar: TranslationDictionary = {
     sandboxQuickFillTitle: 'حسابات التجربة السريعة (لوضع المعاينة المحلية فقط)',
     sandboxQuickFillHint: 'اختاري حساباً لتعبئة البيانات تلقائياً واختبار السيناريو:',
     invalidCredentials: 'البريد الإلكتروني أو كلمة المرور غير صحيحة. تأكدي من البيانات وأعيدي المحاولة.',
+    emailNotConfirmed: 'لم يتم تأكيد البريد الإلكتروني لهذا الحساب بعد. افتحي لوحة Supabase ثم Authentication -> Users واضغطي Confirm user على الحساب.',
     emailRequired: 'يرجى إدخال البريد الإلكتروني.',
     emailInvalid: 'صيغة البريد الإلكتروني غير صحيحة.',
     passwordRequired: 'يرجى إدخال كلمة المرور.',

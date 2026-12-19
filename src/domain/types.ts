@@ -66,6 +66,7 @@ export interface AdminDashboardSummary {
 
 export type AppErrorCode =
   | 'INVALID_CREDENTIALS'
+  | 'EMAIL_NOT_CONFIRMED'
   | 'AUTHENTICATION_REQUIRED'
   | 'FORBIDDEN'
   | 'NOT_FOUND'

@@ -38,6 +38,7 @@ export interface TranslationDictionary {
     sandboxQuickFillTitle: string;
     sandboxQuickFillHint: string;
     invalidCredentials: string;
+    emailNotConfirmed: string;
     emailRequired: string;
     emailInvalid: string;
     passwordRequired: string;
